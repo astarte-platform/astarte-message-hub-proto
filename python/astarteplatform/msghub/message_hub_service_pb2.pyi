@@ -22,6 +22,12 @@ class IsConnectedResponse(_message.Message):
     connected: bool
     def __init__(self, connected: _Optional[bool] = ...) -> None: ...
 
+class IsOnlineResponse(_message.Message):
+    __slots__ = ("online",)
+    ONLINE_FIELD_NUMBER: _ClassVar[int]
+    online: bool
+    def __init__(self, online: _Optional[bool] = ...) -> None: ...
+
 class GetConnectionStateResponse(_message.Message):
     __slots__ = ("state",)
     STATE_FIELD_NUMBER: _ClassVar[int]

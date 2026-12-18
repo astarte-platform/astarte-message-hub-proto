@@ -16,6 +16,7 @@ class ConnectionState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     CONNECTION_STATE_REGISTERED: _ClassVar[ConnectionState]
     CONNECTION_STATE_CONNECTING: _ClassVar[ConnectionState]
     CONNECTION_STATE_CONNECTED: _ClassVar[ConnectionState]
+    CONNECTION_STATE_ONLINE: _ClassVar[ConnectionState]
     CONNECTION_STATE_DISCONNECTED: _ClassVar[ConnectionState]
     CONNECTION_STATE_UNKNOWN: _ClassVar[ConnectionState]
 CONNECTION_STATE_UNSPECIFIED: ConnectionState
@@ -24,6 +25,7 @@ CONNECTION_STATE_UNREGISTERED: ConnectionState
 CONNECTION_STATE_REGISTERED: ConnectionState
 CONNECTION_STATE_CONNECTING: ConnectionState
 CONNECTION_STATE_CONNECTED: ConnectionState
+CONNECTION_STATE_ONLINE: ConnectionState
 CONNECTION_STATE_DISCONNECTED: ConnectionState
 CONNECTION_STATE_UNKNOWN: ConnectionState
 
