@@ -90,6 +90,11 @@ class MessageHubStub:
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
                 response_deserializer=astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsConnectedResponse.FromString,
                 _registered_method=True)
+        self.IsOnline = channel.unary_unary(
+                '/astarteplatform.msghub.MessageHub/IsOnline',
+                request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+                response_deserializer=astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsOnlineResponse.FromString,
+                _registered_method=True)
         self.GetConnectionState = channel.unary_unary(
                 '/astarteplatform.msghub.MessageHub/GetConnectionState',
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
@@ -177,6 +182,13 @@ class MessageHubServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def IsOnline(self, request, context):
+        """Check whether the device is online
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetConnectionState(self, request, context):
         """Get the current device connection status.
         """
@@ -243,6 +255,11 @@ def add_MessageHubServicer_to_server(servicer, server):
                     servicer.IsConnected,
                     request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                     response_serializer=astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsConnectedResponse.SerializeToString,
+            ),
+            'IsOnline': grpc.unary_unary_rpc_method_handler(
+                    servicer.IsOnline,
+                    request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                    response_serializer=astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsOnlineResponse.SerializeToString,
             ),
             'GetConnectionState': grpc.unary_unary_rpc_method_handler(
                     servicer.GetConnectionState,
@@ -525,6 +542,33 @@ class MessageHub:
             '/astarteplatform.msghub.MessageHub/IsConnected',
             google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsConnectedResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def IsOnline(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/astarteplatform.msghub.MessageHub/IsOnline',
+            google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            astarteplatform_dot_msghub_dot_message__hub__service__pb2.IsOnlineResponse.FromString,
             options,
             channel_credentials,
             insecure,

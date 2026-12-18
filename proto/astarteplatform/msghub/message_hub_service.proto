@@ -52,6 +52,8 @@ service MessageHub {
   rpc IsRegistered(google.protobuf.Empty) returns (IsRegisteredResponse) {}
   // Check whether the device is connected with Astarte
   rpc IsConnected(google.protobuf.Empty) returns (IsConnectedResponse) {}
+  // Check whether the device is online
+  rpc IsOnline(google.protobuf.Empty) returns (IsOnlineResponse) {}
   // Get the current device connection status.
   rpc GetConnectionState(google.protobuf.Empty) returns (GetConnectionStateResponse) {}
   // Purge device owned properties to be able to resend only set ones
@@ -66,6 +68,11 @@ message IsRegisteredResponse {
 // Response for IsConnected rpc.
 message IsConnectedResponse {
   bool connected = 1;
+}
+
+// Response fot IsOnline rpc.
+message IsOnlineResponse {
+  bool online = 1;
 }
 
 // Response for GetConnectionState rpc.

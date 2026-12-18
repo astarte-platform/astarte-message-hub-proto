@@ -80,12 +80,14 @@ enum ConnectionState {
   CONNECTION_STATE_CONNECTING = 4;
   // Device connected with Astarte.
   CONNECTION_STATE_CONNECTED = 5;
+  // Device online
+  CONNECTION_STATE_ONLINE = 6;
   // Device disconnected from Astarte.
   //
   // This can be caused by a Network or Application error.
-  CONNECTION_STATE_DISCONNECTED = 6;
+  CONNECTION_STATE_DISCONNECTED = 7;
   // The device is in an unknown connection state.
   //
   // This will be used for forward compatibility and possible state errors.
-  CONNECTION_STATE_UNKNOWN = 7;
+  CONNECTION_STATE_UNKNOWN = 8;
 }
