@@ -70,7 +70,7 @@ message IsConnectedResponse {
   bool connected = 1;
 }
 
-// Response fot IsOnline rpc.
+// Response for IsOnline rpc.
 message IsOnlineResponse {
   bool online = 1;
 }
